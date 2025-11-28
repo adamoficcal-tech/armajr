@@ -1,0 +1,68 @@
+import os
+import keyboard
+import time
+import random
+
+# Координаты змейки
+x_snake_cord, y_snake_cord = 0, 10
+
+# Изначальное направление
+direction = 'right'
+
+# Создание координатов еды
+x_apple_cord, y_apple_cord = random.randint(0, 10), random.randint(0, 10)
+
+# Создаю поле для змейки.
+while True:
+    os.system('cls')
+    for y in range(11):
+        for x in range(11):
+            if x_apple_cord == x and y_apple_cord == y:
+                print('🍎', end = '')
+            elif x_snake_cord == x and y_snake_cord == y:
+                print('🐍', end = '' )
+            else:
+                print('🟩', end = '')
+        print()
+    if x_snake_cord == x_apple_cord and y_snake_cord == y_apple_cord:
+        x_apple_cord, y_apple_cord = random.randint(0, 10), random.randint(0, 10)
+    
+
+    
+    
+    
+# Настройка управления
+    if keyboard.is_pressed('left') or keyboard.is_pressed('a'): 
+        direction = 'left'
+    if keyboard.is_pressed('right') or keyboard.is_pressed('d'): 
+        direction = 'right'
+    if keyboard.is_pressed('up') or keyboard.is_pressed('w'): 
+        direction = 'up'
+    if keyboard.is_pressed('down') or keyboard.is_pressed('s'): 
+        direction = 'down'
+    
+# Клавиши управления
+    if direction == 'left':
+        x_snake_cord -= 1
+    elif direction == 'right':
+        x_snake_cord += 1
+    elif direction == 'up':
+        y_snake_cord -= 1
+    elif direction == 'down':
+        y_snake_cord += 1
+
+# Проверка границ
+    if x_snake_cord > 11 or x_snake_cord < -1 or y_snake_cord > 11 or y_snake_cord < -1:
+        print('---- КОНЕЦ ----\nВы проиграли! 😢 ')
+        break
+
+
+
+
+
+
+    time.sleep(0.115)
+
+        
+
+
